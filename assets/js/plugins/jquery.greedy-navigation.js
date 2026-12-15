@@ -12,20 +12,10 @@ var $vlinks_persist_tail = $vlinks.children("*.persist.tail");
 var $hlinks = $("#site-nav .hidden-links");
 
 var breaks = [];
-var MOBILE_BREAKPOINT = 924;
+var desktopNav = window.matchMedia("(min-width: 924px)");
 
 function isMobileNav() {
-  return window.innerWidth <= MOBILE_BREAKPOINT;
-}
-
-function updateMastheadPadding() {
-  var mastheadHeight = $(".masthead").outerHeight();
-
-  if ($(".author__urls-wrapper button").is(":visible")) {
-    $(".sidebar").css("padding-top", "");
-  } else {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
-  }
+  return !desktopNav.matches;
 }
 
 function closeHiddenLinks() {
@@ -70,8 +60,6 @@ function collapseAllLinksForMobile() {
 }
 
 function updateNav() {
-  updateMastheadPadding();
-
   if (isMobileNav()) {
     collapseAllLinksForMobile();
     return;
@@ -114,7 +102,14 @@ $(document).on("click.mobileNav", function (event) {
 });
 
 $(document).on("keydown.mobileNav", function (event) {
-  if (event.key === "Escape") {
+  if (event.key === "Escape" && $hlinks.hasClass("is-open")) {
+    closeHiddenLinks();
+    $btn.trigger("focus");
+  }
+});
+
+$nav.on("focusout", function (event) {
+  if (event.relatedTarget && !this.contains(event.relatedTarget)) {
     closeHiddenLinks();
   }
 });

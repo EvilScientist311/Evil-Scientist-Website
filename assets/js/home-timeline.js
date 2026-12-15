@@ -10,6 +10,9 @@ window.initHomeTimeline = function () {
    * Never use is-visible or is-active to style dots. Never set is-reached from IO.
    */
 
+  if (window.disposeHomeTimeline) {
+    window.disposeHomeTimeline();
+  }
   var timeline = document.querySelector(".home-timeline");
   if (!timeline) {
     return;
@@ -239,6 +242,7 @@ window.initHomeTimeline = function () {
     }
   }
 
+  var observer;
   function bindCardRevealObserver() {
     if (!("IntersectionObserver" in window)) {
       items.forEach(function (item) {
@@ -247,7 +251,7 @@ window.initHomeTimeline = function () {
       return;
     }
 
-    var observer = new IntersectionObserver(
+    observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -267,14 +271,16 @@ window.initHomeTimeline = function () {
     });
   }
 
+  window.disposeHomeTimeline = function () {
+    if (observer) observer.disconnect();
+    window.removeEventListener("scroll", scheduleUpdate);
+    window.removeEventListener("resize", scheduleUpdate);
+    window.removeEventListener("load", scheduleUpdate);
+    window.disposeHomeTimeline = null;
+  };
+
   if (prefersReducedMotion) {
     applyReducedMotion();
-    bindCardRevealObserver();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
-    window.addEventListener("load", scheduleUpdate);
-    bindImageLoadUpdates();
-    bindFontLoadUpdates();
     return;
   }
 

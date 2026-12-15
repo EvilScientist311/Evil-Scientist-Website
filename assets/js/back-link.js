@@ -1,32 +1,17 @@
 (function () {
   "use strict";
 
-  var link = document.querySelector("[data-back-link]");
-  if (!link) {
-    return;
-  }
-
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-
-    var fallback = link.getAttribute("data-fallback") || link.getAttribute("href") || "/";
-    var referrer = document.referrer;
-    var sameOriginReferrer = false;
-
-    if (referrer) {
-      try {
-        sameOriginReferrer =
-          new URL(referrer, window.location.href).origin === window.location.origin;
-      } catch (error) {
-        sameOriginReferrer = false;
-      }
-    }
-
-    if (sameOriginReferrer && window.history.length > 1) {
-      window.history.back();
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("[data-back-link]");
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
       return;
     }
 
-    window.location.href = fallback;
+    var referrer = document.referrer && new URL(document.referrer);
+    var internal = referrer && referrer.origin === location.origin && referrer.pathname.startsWith(document.querySelector(".mobile-home").pathname);
+    if (window.history.length > 1 && (window.history.state?.siteNavigation || internal)) {
+      event.preventDefault();
+      window.history.back();
+    }
   });
 })();

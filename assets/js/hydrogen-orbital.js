@@ -660,9 +660,9 @@
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function readValues(force) {
-      var n = Number(nInput.value);
-      var l = Number(lInput.value);
-      var m = Number(mInput.value);
+      var n = nInput.valueAsNumber;
+      var l = lInput.valueAsNumber;
+      var m = mInput.valueAsNumber;
 
       if ((!Number.isFinite(n) || !Number.isFinite(l) || !Number.isFinite(m)) && !force) {
         return null;
@@ -732,6 +732,7 @@
               }
 
               formula.replaceChildren(renderedFormula);
+              formula.scrollLeft = 0;
               staging.remove();
             }).catch(function () {
               staging.remove();
@@ -891,11 +892,13 @@
       var visibilityObserver = new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
       }, { rootMargin: "120px" });
-      visibilityObserver.observe(root);
+      visibilityObserver.observe(viewport);
     }
 
     function animate(time) {
       if (!root.isConnected) {
+        if (resizeObserver) resizeObserver.disconnect();
+        if (visibilityObserver) visibilityObserver.disconnect();
         return;
       }
 

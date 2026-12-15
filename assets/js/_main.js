@@ -5,7 +5,12 @@
 // Determine the expected state of the theme toggle, which can be "dark", "light", or
 // "system". Default is "system".
 let determineThemeSetting = () => {
-  let themeSetting = localStorage.getItem("theme");
+  let themeSetting;
+  try {
+    themeSetting = localStorage.getItem("theme");
+  } catch {
+    return "system";
+  }
   return (themeSetting != "dark" && themeSetting != "light" && themeSetting != "system") ? "system" : themeSetting;
 };
 
@@ -39,8 +44,12 @@ let setTheme = (theme) => {
 var toggleTheme = () => {
   const current_theme = $("html").attr("data-theme");
   const new_theme = current_theme === "dark" ? "light" : "dark";
-  localStorage.setItem("theme", new_theme);
   setTheme(new_theme);
+  try {
+    localStorage.setItem("theme", new_theme);
+  } catch {
+    return;
+  }
 };
 
 /* ==========================================================================
@@ -90,8 +99,7 @@ $(document).ready(function () {
   setTheme();
   window.matchMedia('(prefers-color-scheme: dark)')
         .addEventListener("change", (e) => {
-          const storedTheme = localStorage.getItem("theme");
-          if (!storedTheme || storedTheme === "system") {
+          if (determineThemeSetting() === "system") {
             setTheme(e.matches ? "dark" : "light");
           }
         });

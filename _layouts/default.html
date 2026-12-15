@@ -14,9 +14,10 @@ layout: compress
   <body class="{% if page.url == "/" or page.url == "/index.html" %}page-home{% else %}page-not-home{% endif %}"{% if page.url == "/" or page.url == "/index.html" %} data-page="home"{% endif %}>
 
     {% include browser-upgrade.html %}
+    <a class="skip-content" href="#site-content">Skip to content</a>
     {% include masthead.html %}
 
-    <div id="site-content">
+    <div id="site-content" tabindex="-1">
       {{ content }}
     </div>
 

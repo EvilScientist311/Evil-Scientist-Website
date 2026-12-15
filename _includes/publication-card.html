@@ -1,12 +1,13 @@
 {% assign pdf_url = post.paperurl | default: page.paperurl %}
 {% capture pdf_url %}{% include resolve-url.html url=pdf_url %}{% endcapture %}
 
-<article class="pdf-card">
+<article class="pdf-card" data-topic="{{ post.category | replace: '-', ' ' }}">
   <a class="pdf-card__link" href="{{ pdf_url }}" target="_blank" rel="noopener noreferrer">
     <h2 class="pdf-card__title">{{ post.title | default: page.title }}</h2>
     {% assign card_excerpt = post.excerpt | default: page.excerpt %}
     {% if card_excerpt %}
       <div class="pdf-card__excerpt">{{ card_excerpt | markdownify }}</div>
     {% endif %}
+    <span class="pdf-card__action">View PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="visually-hidden"> (opens in a new tab)</span></span>
   </a>
 </article>

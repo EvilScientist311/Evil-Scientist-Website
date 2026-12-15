@@ -15,7 +15,7 @@
 {% if page.header.overlay_image contains "://" %}
   {% capture overlay_img_path %}{{ page.header.overlay_image }}{% endcapture %}
 {% elsif page.header.overlay_image %}
-  {% capture overlay_img_path %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endcapture %}
+  {% assign overlay_img_path = page.header.overlay_image | prepend: "/images/" | relative_url %}
 {% endif %}
 
 {% if page.header.overlay_filter contains "rgba" %}
@@ -25,6 +25,7 @@
 {% endif %}
 
 <div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
+  {% if overlay_img_path %}data-banner="{{ overlay_img_path | escape }}"{% endif %}
   style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if overlay_img_path %}background-image: {% if overlay_filter %}linear-gradient({{ overlay_filter }}, {{ overlay_filter }}), {% endif %}url('{{ overlay_img_path }}');{% endif %}{% if page.header.overlay_position %} background-position: {{ page.header.overlay_position }};{% endif %}"
 >
   {% if page.header.overlay_color or page.header.overlay_image %}

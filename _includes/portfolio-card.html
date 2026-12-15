@@ -12,5 +12,6 @@
     {% if card_excerpt %}
       <div class="pdf-card__excerpt">{{ card_excerpt | markdownify }}</div>
     {% endif %}
+    <span class="pdf-card__action">{% if post.link %}Open in Notion{% else %}View PDF{% endif %} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span class="visually-hidden"> (opens in a new tab)</span></span>
   </a>
 </article>

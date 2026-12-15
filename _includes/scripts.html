@@ -1,6 +1,10 @@
 <script>var userPref = window.matchMedia.bind(window);</script>
-<script type="module" src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
+{% if content contains 'language-plotly' %}
+<script defer src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.3.0/plotly.min.js"></script>
+{% endif %}
+<script type="module" src="{{ '/assets/js/main.min.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script defer src="{{ '/assets/js/back-link.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/paper-search.js' | relative_url }}"></script>
 
 {% include analytics.html %}
 

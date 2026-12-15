@@ -2,7 +2,7 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
+      <nav id="site-nav" class="greedy-nav" aria-label="Main">
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__nav-cluster">
             <ul class="masthead__nav-cluster-list">
@@ -16,13 +16,14 @@
                   {% assign navigation_url = link.url | relative_url %}
                 {% endif %}
                 <li class="masthead__menu-item masthead__nav-link {% if page.url contains link.url and link.url != '/' %}selected{% endif %}">
-                  <a href="{{ navigation_url }}"{% if page.url contains link.url and link.url != '/' %} aria-current="page"{% endif %}>{% if link.icon %}<i class="{{ link.icon }} masthead__nav-icon" aria-hidden="true"></i>{% endif %}<span>{{ link.title }}</span></a>
+                  <a href="{{ navigation_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{% if link.icon %}<i class="{{ link.icon }} masthead__nav-icon" aria-hidden="true"></i>{% endif %}<span>{{ link.title }}</span></a>
                 </li>
               {% endfor %}
             </ul>
           </li>
         </ul>
         <div class="mobile-nav-row">
+          <a class="mobile-home" href="{{ '/' | relative_url }}">{{ site.name }}</a>
           <div class="mobile-nav-right">
             <div id="theme-toggle" class="masthead__menu-item masthead__theme">
               <button type="button" aria-label="Toggle colour theme"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i></button>
@@ -63,7 +64,7 @@
     var pageCache = {};
     var preparedPageCache = {};
 
-    if (!nav || !active) {
+    if (!nav || !active || active.pathname !== window.location.pathname) {
       return;
     }
 
@@ -128,13 +129,17 @@
       var parser = new DOMParser();
       var nextDocument = parser.parseFromString(html, "text/html");
       var sources = Array.prototype.map.call(
-        nextDocument.querySelectorAll("#site-content img[src]"),
+        nextDocument.querySelectorAll("#site-content img[src]:not([loading=lazy]), #site-content .simulation-card img"),
         function (image) {
           return new URL(image.getAttribute("src"), url).href;
         }
       );
+      var hero = nextDocument.querySelector(".page__hero--overlay");
+      if (hero && hero.dataset.banner) {
+        sources.push(new URL(hero.dataset.banner, url).href);
+      }
 
-      return Promise.all(sources.map(function (source) {
+      var ready = Promise.all(sources.map(function (source) {
         return new Promise(function (resolve) {
           var image = new Image();
 
@@ -149,7 +154,8 @@
           image.onerror = resolve;
           image.src = source;
         });
-      })).then(function () {
+      }));
+      return Promise.race([ready, wait(900)]).then(function () {
         return html;
       });
     }
@@ -183,6 +189,12 @@
       function replaceContent() {
         currentContent.innerHTML = nextContent.innerHTML;
         document.title = nextDocument.title;
+        document.head.querySelectorAll('link[rel="canonical"], meta[name="description"], meta[property^="og:"]').forEach(function (tag) {
+          tag.remove();
+        });
+        nextDocument.head.querySelectorAll('link[rel="canonical"], meta[name="description"], meta[property^="og:"]').forEach(function (tag) {
+          document.head.appendChild(tag);
+        });
         document.body.className = nextDocument.body.className;
 
         if (nextDocument.body.hasAttribute("data-page")) {
@@ -203,7 +215,7 @@
         placeSlider(active);
 
         if (pushState) {
-          window.history.pushState({}, "", url);
+          window.history.pushState({ siteNavigation: true }, "", url);
         }
 
         window.scrollTo(0, 0);
@@ -216,16 +228,12 @@
           window.initHomeTimeline();
         }
 
-        if (window.initHydrogenOrbital) {
-          window.initHydrogenOrbital();
+        if (window.initPaperSearch) {
+          window.initPaperSearch();
         }
       }
 
       function finishTransition() {
-        if (window.MathJax && window.MathJax.typesetPromise) {
-          window.MathJax.typesetPromise([currentContent]);
-        }
-
         navigating = false;
       }
 
@@ -287,7 +295,9 @@
         }
       );
 
-      if (link && link !== active && !navigating) {
+      if (navigating) {
+        window.location.reload();
+      } else if (link && link !== active) {
         navigate(window.location.href, link, false);
       }
     });
