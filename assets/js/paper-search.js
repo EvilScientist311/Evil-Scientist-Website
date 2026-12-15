@@ -27,7 +27,11 @@ window.initPaperSearch = function () {
   }
 
   search.hidden = false;
-  field.addEventListener("input", filter);
+  field.value = history.state?.paperQuery ?? field.value;
+  field.addEventListener("input", function () {
+    filter();
+    history.replaceState({ ...history.state, paperQuery: field.value }, "");
+  });
   filter();
 };
 

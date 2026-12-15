@@ -1,9 +1,9 @@
 ---
 permalink: /
-title: "Welcome!"
+title: "Corey Anderson"
 description: "Corey Anderson’s physics and electrical engineering portfolio, including research, teaching, simulations, lab reports and data analysis projects."
 author_profile: true
-excerpt: "Click the links above to explore my derivations, lab reports, data analysis projects, and electrical engineering work."
+excerpt: "I’m a power systems engineer working on grid connections. Here you can explore my engineering studies, physics simulations and research."
 header:
   overlay_image: img/labpic.jpg
   overlay_filter: 0.35
@@ -22,7 +22,6 @@ header:
 {% endfor %}
 
 <section class="home-metrics" aria-label="Site metrics">
-  <h2 class="home-metrics__heading">Portfolio at a glance</h2>
   <ul class="home-metrics__list">
     <li class="home-metrics__item">
       <span class="home-metrics__value" data-count-up="{{ physics_notes_count }}">{{ physics_notes_count }}</span>

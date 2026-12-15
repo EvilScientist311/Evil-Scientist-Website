@@ -626,6 +626,14 @@
     var status = root.querySelector(".hydrogen-viewport__status");
     var state = root.querySelector(".hydrogen-viewport__state");
     var formula = root.querySelector(".hydrogen-formula__math");
+    var formulaHint = root.querySelector(".formula-hint");
+    var mathScript = document.getElementById("MathJax-script");
+    var mathReady = Boolean(window.MathJax?.typesetPromise);
+
+    function updateFormulaHint() {
+      formulaHint.hidden = formula.scrollWidth <= formula.clientWidth + 1;
+    }
+
     var nInput = root.querySelector('input[name="n"]');
     var lInput = root.querySelector('input[name="l"]');
     var mInput = root.querySelector('input[name="m"]');
@@ -699,7 +707,7 @@
       }
       canvas.setAttribute("aria-label", "Interactive three-dimensional probability cloud for the hydrogen " + stateName(values) + " orbital with m equal to " + values.m);
 
-      if (formula) {
+      if (formula && mathReady) {
         formulaNumber += 1;
         var requestedFormula = formulaNumber;
         var formulaTex = wavefunctionTex(values.n, values.l, values.m);
@@ -733,6 +741,7 @@
 
               formula.replaceChildren(renderedFormula);
               formula.scrollLeft = 0;
+              updateFormulaHint();
               staging.remove();
             }).catch(function () {
               staging.remove();
@@ -853,8 +862,10 @@
     canvas.addEventListener("pointerup", releasePointer);
     canvas.addEventListener("pointercancel", releasePointer);
     canvas.addEventListener("wheel", function (event) {
+      var nextZoom = clamp(zoom * Math.exp(-event.deltaY * 0.0012), 0.58, 2.5);
+      if (nextZoom === zoom && !event.ctrlKey) return;
       event.preventDefault();
-      zoom = clamp(zoom * Math.exp(-event.deltaY * 0.0012), 0.58, 2.5);
+      zoom = nextZoom;
     }, { passive: false });
 
     canvas.addEventListener("keydown", function (event) {
@@ -884,8 +895,10 @@
     if ("ResizeObserver" in window) {
       var resizeObserver = new ResizeObserver(function () {
         renderer.resize();
+        updateFormulaHint();
       });
       resizeObserver.observe(viewport);
+      resizeObserver.observe(formula);
     }
 
     if ("IntersectionObserver" in window) {
@@ -916,7 +929,21 @@
       window.requestAnimationFrame(animate);
     }
 
+    if (!mathReady && mathScript) {
+      mathScript.addEventListener("load", function () {
+        window.MathJax.startup.promise.then(function () {
+          mathReady = true;
+          var values = readValues(false);
+          if (values) setState(values);
+        });
+      }, { once: true });
+      mathScript.addEventListener("error", function () {
+        formula.textContent = "Wavefunction unavailable. Reload to retry.";
+      }, { once: true });
+    }
+
     queueGeneration(readValues(true));
+    root.querySelector(".hydrogen-controls").disabled = false;
     window.requestAnimationFrame(animate);
   }
 

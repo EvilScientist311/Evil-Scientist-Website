@@ -1,7 +1,7 @@
 ---
 title: "Load Growth and Distributed PV Hosting Capacity Study"
 collection: portfolio
-excerpt: "A power-flow study performed in Python using pandapower to investigate feeder voltage behaviour, thermal loading, line losses and distributed PV hosting capacity in a simplified 20 kV distribution feeder."
+excerpt: "I modelled a 20 kV distribution feeder in Python with pandapower. Adding 1 MW of solar shifted the first thermal overload from about 4.7 MW to 5.6 MW of demand."
 paperurl: "/files/ee/portfolioproject1.pdf"
 tags:
   - electrical-engineering

@@ -1,0 +1,20 @@
+{% if include.chart == "benford" %}
+  {% assign probabilities = "30.1,17.6,12.5,9.7,7.9,6.7,5.8,5.1,4.6" | split: "," %}
+  <figure class="study-figure">
+    <figcaption>Predicted first digits under Benford’s law</figcaption>
+    <div class="digit-chart">
+      {% for probability in probabilities %}
+        <span style="--share: {{ probability | times: 3 }}%"><small>{{ probability }}%</small>{{ forloop.index }}</span>
+      {% endfor %}
+    </div>
+  </figure>
+{% elsif include.chart == "cleo" %}
+  <figure class="study-figure">
+    <figcaption>Accounts with similar activity periods</figcaption>
+    <div class="account-chart">
+      <strong>12 of 19</strong>
+      <span aria-hidden="true">{% for account in (1..19) %}<i></i>{% endfor %}</span>
+      <small>Selected accounts, including Cleo, 2013&#8288;–&#8288;2016</small>
+    </div>
+  </figure>
+{% endif %}

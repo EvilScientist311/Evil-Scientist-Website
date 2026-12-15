@@ -68,6 +68,17 @@
       return;
     }
 
+    var scrollPositions = new Map();
+
+    function getEntry() {
+      if (history.state?.viewId != null) return history.state.viewId;
+      var id = performance.timeOrigin + performance.now();
+      history.replaceState(Object.assign({}, history.state, { viewId: id }), "");
+      return id;
+    }
+
+    var currentEntry = getEntry();
+
     function placeSlider(link) {
       var navRect = nav.getBoundingClientRect();
       var linkRect = link.getBoundingClientRect();
@@ -215,10 +226,14 @@
         placeSlider(active);
 
         if (pushState) {
-          window.history.pushState({ siteNavigation: true }, "", url);
+          currentEntry = performance.timeOrigin + performance.now();
+          history.pushState({ siteNavigation: true, viewId: currentEntry }, "", url);
         }
 
-        window.scrollTo(0, 0);
+        if (window.initPaperSearch) window.initPaperSearch();
+
+        window.scrollTo(0, scrollPositions.get(currentEntry) || 0);
+        if (pushState) currentContent.focus({ preventScroll: true });
 
         if (window.initSiteAnimations) {
           window.initSiteAnimations({ immediate: true });
@@ -226,10 +241,6 @@
 
         if (window.initHomeTimeline) {
           window.initHomeTimeline();
-        }
-
-        if (window.initPaperSearch) {
-          window.initPaperSearch();
         }
       }
 
@@ -274,6 +285,7 @@
         if (event.detail) {
           link.blur();
         }
+        scrollPositions.set(currentEntry, window.scrollY);
         navigate(link.href, link, true);
       });
 
@@ -298,6 +310,8 @@
       if (navigating) {
         window.location.reload();
       } else if (link && link !== active) {
+        scrollPositions.set(currentEntry, window.scrollY);
+        currentEntry = getEntry();
         navigate(window.location.href, link, false);
       }
     });

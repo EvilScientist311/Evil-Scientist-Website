@@ -2,34 +2,26 @@
 layout: default
 title: "Hydrogen Atomic Orbitals"
 permalink: /derivations/hydrogen-orbitals/
-og_image: /images/img/hydrogen-orbital-preview.jpg
+og_image: /images/img/hydrogen-4d.jpg
 excerpt: "An interactive three-dimensional visualisation of real hydrogen wavefunctions and their probability densities."
 ---
 
 <main class="hydrogen-page">
   <article class="hydrogen-simulation hydrogen-simulation--fullscreen" data-hydrogen-orbital>
-    <div class="hydrogen-simulation__header hydrogen-simulation__header--compact">
+    <div id="orbital-controls" class="hydrogen-simulation__header hydrogen-simulation__header--compact">
       <div>
         <nav class="page-back" aria-label="Back navigation">
-          <a class="page-back__link" href="{{ '/derivations/' | relative_url }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back to Physics</a>
+          <a class="page-back__link" data-back-link="physics" href="{{ '/derivations/' | relative_url }}"><i class="fas fa-chevron-left" aria-hidden="true"></i> Back to Physics</a>
         </nav>
         <h1>Hydrogen Atomic Orbitals</h1>
+        <a class="orbital-jump" href="#hydrogen-concept-title">About the orbital <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
       </div>
     </div>
-
-    <section class="hydrogen-concept" aria-labelledby="hydrogen-concept-title">
-      <h2 id="hydrogen-concept-title">The Hydrogen Atom</h2>
-      <p>In quantum mechanics, the electron in a hydrogen atom is described by a wavefunction, \(\psi_{nlm}(r,\theta,\phi)\), rather than a definite classical orbit around the nucleus. The squared magnitude of the wavefunction, \(|\psi_{nlm}|^2\), gives the probability density for detecting the electron at a particular position. An atomic orbital is the three-dimensional spatial structure of this probability distribution. Regions where the wavefunction is zero are called nodes.</p>
-      <p>The principal quantum number follows \(n=1,2,3,\ldots\). It determines the electron’s energy level and the overall radial extent of the orbital.</p>
-      <p>For each \(n\), the orbital quantum number follows \(l=0,1,\ldots,n-1\). It determines the magnitude of the orbital angular momentum and the general orbital shape. The values \(l=0,1,2,3\) correspond to the \(s\), \(p\), \(d\), and \(f\) orbitals.</p>
-      <p>For each \(l\), the magnetic quantum number follows \(m=-l,-l+1,\ldots,0,\ldots,l-1,l\). It determines the projection of orbital angular momentum along a chosen axis. There are \(2l+1\) allowed values of \(m\) for each value of \(l\).</p>
-      <p>Only combinations of \(n\), \(l\), and \(m\) that satisfy these rules represent valid hydrogen states.</p>
-    </section>
 
     <div class="hydrogen-controls-panel">
       <div class="hydrogen-controls-panel__inputs">
         <span class="hydrogen-controls-panel__label" aria-hidden="true">Quantum numbers</span>
-        <fieldset class="hydrogen-controls">
+        <fieldset class="hydrogen-controls" disabled>
           <legend>Quantum numbers</legend>
           <label>
             <span><i>n</i></span>
@@ -65,9 +57,9 @@ excerpt: "An interactive three-dimensional visualisation of real hydrogen wavefu
       </div>
 
       <div class="hydrogen-controls-panel__formula">
-        <span class="hydrogen-controls-panel__label" aria-hidden="true">Wavefunction</span>
+        <span class="hydrogen-controls-panel__label" aria-hidden="true"><span>Wavefunction</span> <span class="formula-hint" hidden>Scroll sideways <i class="fa-solid fa-arrows-left-right"></i></span></span>
         <div class="hydrogen-formula hydrogen-formula--standalone">
-          <div class="hydrogen-formula__math" role="region" aria-label="Wavefunction" tabindex="0" aria-live="polite">\[\psi_{100}(r,\theta,\phi)=\frac{e^{-r/a_0}}{\sqrt{\pi}\,a_0^{3/2}}\]</div>
+          <div class="hydrogen-formula__math" role="region" aria-label="Wavefunction" tabindex="0" aria-live="polite">Loading wavefunction…</div>
         </div>
       </div>
     </div>
@@ -77,5 +69,14 @@ excerpt: "An interactive three-dimensional visualisation of real hydrogen wavefu
       <div class="hydrogen-viewport__interaction" aria-hidden="true"><i class="fa-solid fa-hand-pointer"></i><span>Drag to rotate</span></div>
       <div class="hydrogen-viewport__status" role="status" aria-live="polite">Generating 40,000 particles…</div>
     </div>
+
+    <section class="hydrogen-concept" aria-labelledby="hydrogen-concept-title">
+      <h2 id="hydrogen-concept-title" tabindex="-1">The hydrogen atom</h2>
+      <p>In quantum mechanics, the electron in a hydrogen atom is described by a wavefunction, \(\psi_{nlm}(r,\theta,\phi)\), rather than a definite classical orbit around the nucleus. The squared magnitude of the wavefunction, \(|\psi_{nlm}|^2\), gives the probability density for detecting the electron at a particular position. An atomic orbital is the three-dimensional spatial structure of this probability distribution. Regions where the wavefunction is zero are called nodes.</p>
+      <p>The principal quantum number follows \(n=1,2,3,\ldots\). It determines the electron’s energy level and the overall radial extent of the orbital.</p>
+      <p>For each \(n\), the orbital quantum number follows \(l=0,1,\ldots,n-1\). It determines the magnitude of the orbital angular momentum and the general orbital shape. The values \(l=0,1,2,3\) correspond to the \(s\), \(p\), \(d\), and \(f\) orbitals.</p>
+      <p>For each \(l\), the magnetic quantum number follows \(m=-l,-l+1,\ldots,0,\ldots,l-1,l\). In the usual complex basis, the projection along the chosen axis is \(m\hbar\). Here, for nonzero \(m\), real orbitals combine the \(+m\) and \(-m\) states. The sign selects the orientation of the lobes.</p>
+      <a class="orbital-jump" href="#orbital-controls">Back to the simulation <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </section>
   </article>
 </main>
